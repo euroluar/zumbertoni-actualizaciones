@@ -1,7 +1,4 @@
-Primera versión de prueba de zumBertoni.
+Ícono propio y actualización dentro de la app.
 
-- Elige tu distrito (259 distritos de Paraguay) o usa tu ubicación.
-- Hoy: lluvia anunciada por GFS, ECMWF, ICON, GEM y MET Norway, junto al calendario de Bertoni, con el consenso de fuentes.
-- 7 días: grilla de todas las fuentes y los días marcados por Bertoni.
-- Marcador: aciertos de cada fuente; se llena solo, con una semana de atraso.
-- Calendario: los 110 días marcados por Bertoni, mes a mes y el año completo.
+- Nuevo ícono de zumBertoni: calendario con los días marcados por Bertoni y una gota de lluvia.
+- La app avisa cuando hay una versión nueva y la instala desde adentro (Hoy → Versión y actualizaciones).
