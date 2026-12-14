@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "47 12 * * *"   # 09:47 en Asunción
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["disparar/marcador"]
 permissions:
   contents: write
 concurrency:

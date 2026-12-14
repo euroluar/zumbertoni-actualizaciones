@@ -1,6 +1,9 @@
 name: Distritos (OpenStreetMap)
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["disparar/distritos"]
 permissions:
   contents: write
 concurrency:
