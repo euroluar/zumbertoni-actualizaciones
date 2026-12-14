@@ -75,25 +75,39 @@ def armar(resp, nivel):
     return salida
 
 
-WIKIDATA = """SELECT ?d ?nombre ?nombreEn ?depNombre ?coord WHERE {
-  ?clase rdfs:label "municipio de Paraguay"@es .
-  ?d wdt:P31 ?clase .
+WIKIDATA = """SELECT ?d ?nombre ?nombreEn ?depNombre ?coord ?claseNombre WHERE {
+  {
+    ?clase rdfs:label "municipio de Paraguay"@es .
+    ?d wdt:P31 ?clase .
+  } UNION {
+    ?dep wdt:P131 wd:Q733 .
+    ?d wdt:P131 ?dep ; wdt:P31 ?clase .
+    ?clase rdfs:label ?cn . FILTER(LANG(?cn) = "es" && REGEX(?cn, "^(ciudad|municipio|distrito|capital)", "i"))
+  }
   FILTER NOT EXISTS { ?d wdt:P576 ?fin }
   OPTIONAL { ?d wdt:P625 ?coord }
+  OPTIONAL { ?clase rdfs:label ?claseNombre . FILTER(LANG(?claseNombre) = "es") }
   OPTIONAL { ?d rdfs:label ?nombre . FILTER(LANG(?nombre) = "es") }
   OPTIONAL { ?d rdfs:label ?nombreEn . FILTER(LANG(?nombreEn) = "en") }
-  OPTIONAL { ?d wdt:P131 ?dep . ?dep wdt:P131 wd:Q733 . ?dep rdfs:label ?depNombre . FILTER(LANG(?depNombre) = "es") }
+  OPTIONAL { ?d wdt:P131 ?dep2 . ?dep2 wdt:P131 wd:Q733 . ?dep2 rdfs:label ?depNombre . FILTER(LANG(?depNombre) = "es") }
 }"""
+
+
+def sin_tildes(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn").strip()
 
 
 def desde_wikidata():
     """Distritos = instancias de "municipio de Paraguay" en Wikidata."""
     r = pedir_json("https://query.wikidata.org/sparql", {"query": WIKIDATA, "format": "json"})
-    filas = {}
+    filas, clases = {}, set()
     for b in r["results"]["bindings"]:
         qid = b["d"]["value"].rsplit("/", 1)[-1]
         f = filas.setdefault(qid, {"id": qid})
         f.setdefault("nombre", (b.get("nombre") or b.get("nombreEn") or {}).get("value"))
+        if "claseNombre" in b:
+            clases.add(b["claseNombre"]["value"])
         if "coord" in b and "lat" not in f:
             lon, lat = b["coord"]["value"].replace("Point(", "").rstrip(")").split()
             f["lat"], f["lon"] = round(float(lat), 4), round(float(lon), 4)
@@ -132,11 +146,23 @@ def desde_wikidata():
         except Exception as e:
             print("Nominatim", f.get("nombre"), e)
     print("Siguen sin coordenadas:", [f["nombre"] for f in todas if "lat" not in f])
-    salida = []
+    # Limpiar nombres ("Tobatí District" -> "Tobatí") y quitar repetidos del mismo departamento.
     for f in todas:
-        if "lat" in f:
-            f.setdefault("departamento", "?")
-            salida.append(f)
+        if f["nombre"].endswith(" District"):
+            f["nombre"] = f["nombre"][:-9]
+        if f["nombre"].startswith("Distrito de "):
+            f["nombre"] = f["nombre"][12:]
+    salida, vistos = [], set()
+    for f in sorted(todas, key=lambda f: f.get("coord_fuente") == "nominatim"):
+        if "lat" not in f:
+            continue
+        f.setdefault("departamento", "?")
+        clave = (sin_tildes(f["nombre"]), f["departamento"])
+        if clave in vistos:
+            continue
+        vistos.add(clave)
+        salida.append(f)
+    print("Clases usadas:", sorted({c for c in clases}))
     if not any(d["nombre"] == "Asunción" for d in salida):
         salida.append({"id": "Q2933", "nombre": "Asunción", "departamento": "Asunción", "lat": -25.2821, "lon": -57.635})
     return salida
@@ -146,7 +172,7 @@ def main():
     mejor = None
     try:
         lista = desde_wikidata()
-        if 220 <= len(lista) <= 290:
+        if 240 <= len(lista) <= 300:
             mejor = ("wikidata", lista)
     except Exception as e:
         print("Wikidata falló:", e)
