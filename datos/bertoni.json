@@ -1,0 +1,2223 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "bertoni-omapa-v1",
+  "dataset_version": "1.0.0",
+  "source": {
+    "id": "SRC-02",
+    "url": "https://www.omapa.org/wp-content/uploads/2015/06/lib-problemas-12-guia-para-estudiantes-omapa.pdf",
+    "printed_pages": [
+      68,
+      102
+    ],
+    "type": "SECONDARY_REPRODUCTION",
+    "transcription_method": "VISUAL_MANUAL_TWO_REPRODUCTIONS_SAME_BOOK",
+    "access_date": "2026-12-14"
+  },
+  "status": "TRANSCRIBED_PENDING_PRIMARY_SOURCE",
+  "geographic_scope": null,
+  "probability": null,
+  "threshold_mm": null,
+  "leap_day_policy": "UNKNOWN",
+  "semantics": {
+    "MARKED": "Celda negra; señal histórica, no probabilidad numérica",
+    "UNMARKED": "Celda sin marca; no prueba de ausencia de lluvia",
+    "UNKNOWN": "Sin dato interpretable"
+  },
+  "summary": {
+    "days": 365,
+    "marked": 110,
+    "unmarked": 255
+  },
+  "days": [
+    {
+      "month": 1,
+      "day": 1,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 1,
+      "day": 2,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 1,
+      "day": 3,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 4,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 5,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 6,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 1,
+      "day": 7,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 1,
+      "day": 8,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 1,
+      "day": 9,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 1,
+      "day": 10,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 11,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 12,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 13,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 14,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 1,
+      "day": 15,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 1,
+      "day": 16,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 1,
+      "day": 17,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 1,
+      "day": 18,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 1,
+      "day": 19,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 1,
+      "day": 20,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 21,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 22,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 23,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 24,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 25,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 26,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 27,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 28,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 29,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 30,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 1,
+      "day": 31,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 1,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 2,
+      "day": 2,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 3,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 4,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 2,
+      "day": 5,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 2,
+      "day": 6,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 2,
+      "day": 7,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 2,
+      "day": 8,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 2,
+      "day": 9,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 2,
+      "day": 10,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 2,
+      "day": 11,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 12,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 13,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 2,
+      "day": 14,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 2,
+      "day": 15,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 16,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 17,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 18,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 19,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 20,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 21,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 22,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 23,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 24,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 2,
+      "day": 25,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 2,
+      "day": 26,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 2,
+      "day": 27,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 2,
+      "day": 28,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 1,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 2,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 3,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 3,
+      "day": 4,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 3,
+      "day": 5,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 6,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 3,
+      "day": 7,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 3,
+      "day": 8,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 9,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 10,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 11,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 12,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 13,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 3,
+      "day": 14,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 3,
+      "day": 15,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 3,
+      "day": 16,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 17,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 18,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 19,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 20,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 3,
+      "day": 21,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 22,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 23,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 24,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 25,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 26,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 27,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 28,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 29,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 30,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 3,
+      "day": 31,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 1,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 4,
+      "day": 2,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 4,
+      "day": 3,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 4,
+      "day": 4,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 4,
+      "day": 5,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 6,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 7,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 8,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 9,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 10,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 11,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 12,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 13,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 14,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 15,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 4,
+      "day": 16,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 4,
+      "day": 17,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 4,
+      "day": 18,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 19,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 4,
+      "day": 20,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 4,
+      "day": 21,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 22,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 23,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 24,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 25,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 26,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 27,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 28,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 4,
+      "day": 29,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 4,
+      "day": 30,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 1,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 2,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 3,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 4,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 5,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 6,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 7,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 8,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 5,
+      "day": 9,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 5,
+      "day": 10,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 5,
+      "day": 11,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 12,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 13,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 14,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 15,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 16,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 17,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 18,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 19,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 20,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 21,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 22,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 23,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 5,
+      "day": 24,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 5,
+      "day": 25,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 5,
+      "day": 26,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 5,
+      "day": 27,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 5,
+      "day": 28,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 5,
+      "day": 29,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 30,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 5,
+      "day": 31,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 1,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 2,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 3,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 4,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 5,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 6,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 6,
+      "day": 7,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 6,
+      "day": 8,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 9,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 10,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 6,
+      "day": 11,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 6,
+      "day": 12,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 6,
+      "day": 13,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 14,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 15,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 16,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 17,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 18,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 19,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 20,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 21,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 22,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 23,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 24,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 25,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 26,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 27,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 28,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 29,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 6,
+      "day": 30,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 1,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 2,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 3,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 4,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 5,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 6,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 7,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 8,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 9,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 10,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 11,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 7,
+      "day": 12,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 7,
+      "day": 13,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 14,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 15,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 16,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 17,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 7,
+      "day": 18,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 19,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 20,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 21,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 22,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 23,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 24,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 25,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 26,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 27,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 28,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 29,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 30,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 7,
+      "day": 31,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 1,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 8,
+      "day": 2,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 8,
+      "day": 3,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 4,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 5,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 6,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 7,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 8,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 9,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 8,
+      "day": 10,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 11,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 12,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 13,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 14,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 15,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 16,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 17,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 18,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 8,
+      "day": 19,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 8,
+      "day": 20,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 21,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 22,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 8,
+      "day": 23,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 24,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 25,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 26,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 27,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 28,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 29,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 30,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 8,
+      "day": 31,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 9,
+      "day": 1,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 2,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 3,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 4,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 5,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 6,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 9,
+      "day": 7,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 8,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 9,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 9,
+      "day": 10,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 9,
+      "day": 11,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 9,
+      "day": 12,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 13,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 9,
+      "day": 14,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 15,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 16,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 9,
+      "day": 17,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 18,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 19,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 9,
+      "day": 20,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 9,
+      "day": 21,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 22,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 23,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 24,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 25,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 26,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 27,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 9,
+      "day": 28,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 29,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 9,
+      "day": 30,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 1,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 10,
+      "day": 2,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 10,
+      "day": 3,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 4,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 5,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 10,
+      "day": 6,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 7,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 8,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 9,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 10,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 11,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 10,
+      "day": 12,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 13,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 14,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 15,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 16,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 10,
+      "day": 17,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 18,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 10,
+      "day": 19,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 20,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 10,
+      "day": 21,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 10,
+      "day": 22,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 23,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 24,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 25,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 26,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 27,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 28,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 29,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 10,
+      "day": 30,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 10,
+      "day": 31,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 11,
+      "day": 1,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 11,
+      "day": 2,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 3,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 11,
+      "day": 4,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 11,
+      "day": 5,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 11,
+      "day": 6,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 11,
+      "day": 7,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 8,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 11,
+      "day": 9,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 11,
+      "day": 10,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 11,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 12,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 13,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 14,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 15,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 16,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 17,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 18,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 19,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 20,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 21,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 22,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 23,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 24,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 25,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 26,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 27,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 28,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 29,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 11,
+      "day": 30,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 1,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 2,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 3,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 12,
+      "day": 4,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 12,
+      "day": 5,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 12,
+      "day": 6,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 12,
+      "day": 7,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 12,
+      "day": 8,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 12,
+      "day": 9,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 12,
+      "day": 10,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 11,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 12,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 13,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 14,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 15,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 16,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 17,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 12,
+      "day": 18,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 12,
+      "day": 19,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 12,
+      "day": 20,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 21,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 22,
+      "historical_mark": true,
+      "state": "MARKED"
+    },
+    {
+      "month": 12,
+      "day": 23,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 24,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 25,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 26,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 27,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 28,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 29,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 30,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    },
+    {
+      "month": 12,
+      "day": 31,
+      "historical_mark": false,
+      "state": "UNMARKED"
+    }
+  ]
+}

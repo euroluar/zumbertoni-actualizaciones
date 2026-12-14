@@ -1,0 +1,21 @@
+name: Marcador diario
+on:
+  schedule:
+    - cron: "47 12 * * *"   # 09:47 en Asunción
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: datos
+  cancel-in-progress: false
+jobs:
+  marcador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/marcador.py
+      - run: scripts/guardar.sh "Marcador $(TZ=America/Asuncion date +'%Y-%m-%d')"
