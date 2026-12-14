@@ -1,0 +1,16 @@
+{
+  "_nota": "Correcciones a mano sobre Wikidata. Revisar contra la lista oficial del INE.",
+  "renombrar": {
+    "Carlos Antonio López (distrito)": "Carlos Antonio López",
+    "Jesús de Tavarangüé (Paraguay)": "Jesús",
+    "Saltos del Guairá": "Salto del Guairá"
+  },
+  "mover": { "Loma Plata": "Boquerón" },
+  "excluir": ["Capitán Meza Puerto"],
+  "agregar": [
+    { "nombre": "Paso de Patria", "departamento": "Ñeembucú" },
+    { "nombre": "Villa Franca", "departamento": "Ñeembucú" },
+    { "nombre": "Villalbín", "departamento": "Ñeembucú" },
+    { "nombre": "Santa Elena", "departamento": "Cordillera" }
+  ]
+}

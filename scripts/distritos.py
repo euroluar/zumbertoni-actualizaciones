@@ -168,6 +168,36 @@ def desde_wikidata():
     return salida
 
 
+def ajustar(lista):
+    """Aplica scripts/ajustes_distritos.json: renombrar, mover de departamento, excluir y agregar."""
+    import json
+    with open(os.path.join(os.path.dirname(__file__), "ajustes_distritos.json"), encoding="utf-8") as f:
+        aj = json.load(f)
+    salida = []
+    for d in lista:
+        d["nombre"] = aj["renombrar"].get(d["nombre"], d["nombre"])
+        d["departamento"] = aj["mover"].get(d["nombre"], d["departamento"])
+        if d["nombre"] not in aj["excluir"]:
+            salida.append(d)
+    ya = {(sin_tildes(d["nombre"]), d["departamento"]) for d in salida}
+    for a in aj["agregar"]:
+        if (sin_tildes(a["nombre"]), a["departamento"]) in ya:
+            continue
+        try:
+            r = pedir_json("https://nominatim.openstreetmap.org/search",
+                           {"q": f"{a['nombre']}, {a['departamento']}, Paraguay", "format": "jsonv2", "limit": 1, "countrycodes": "py"})
+            time.sleep(1.1)
+            if r:
+                salida.append({"id": "n-" + sin_tildes(a["nombre"]).replace(" ", "-"), "nombre": a["nombre"],
+                               "departamento": a["departamento"], "lat": round(float(r[0]["lat"]), 4),
+                               "lon": round(float(r[0]["lon"]), 4), "coord_fuente": "nominatim"})
+            else:
+                print("No encontrado:", a)
+        except Exception as e:
+            print("Nominatim", a, e)
+    return salida
+
+
 def main():
     mejor = None
     try:
@@ -186,6 +216,7 @@ def main():
     if not mejor:
         sys.exit("Ningún nivel administrativo dio entre 240 y 290 distritos; revisar a mano.")
     nivel, lista = mejor
+    lista = ajustar(lista)
     lista.sort(key=lambda d: (d["departamento"], d["nombre"]))
     escribir(os.path.join(DATOS, "distritos.json"), {
         "generado": ahora_local().isoformat(timespec="minutes"),
