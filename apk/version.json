@@ -1,7 +1,7 @@
 {
- "build": 2,
- "version": "0.1.2",
- "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=2",
- "notas": "Ícono propio y actualización dentro de la app.\n\n- Nuevo ícono de zumBertoni: calendario con los días marcados por Bertoni y una gota de lluvia.\n- La app avisa cuando hay una versión nueva y la instala desde adentro (Hoy → Versión y actualizaciones).",
- "fecha": "2026-12-14T13:53+00:00"
+ "build": 3,
+ "version": "0.1.3",
+ "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=3",
+ "notas": "Configuración con engranaje.\n\n- Botón de engranaje arriba a la derecha, como en Zumbidos, con un punto cuando hay versión nueva.\n- En Configuración: cambiar distrito, versión y actualizaciones, activar o no el aviso de versiones nuevas, borrar las copias sin conexión y fuentes de los datos.",
+ "fecha": "2026-12-14T15:34+00:00"
 }
