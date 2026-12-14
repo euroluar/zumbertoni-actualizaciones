@@ -1,4 +1,3 @@
-Configuración con engranaje.
+Pronóstico más firme.
 
-- Botón de engranaje arriba a la derecha, como en Zumbidos, con un punto cuando hay versión nueva.
-- En Configuración: cambiar distrito, versión y actualizaciones, activar o no el aviso de versiones nuevas, borrar las copias sin conexión y fuentes de los datos.
+- Si el servidor no pudo traer los modelos de Open-Meteo, la app los pide directo y suma MET Norway.

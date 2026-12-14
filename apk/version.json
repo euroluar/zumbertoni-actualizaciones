@@ -1,7 +1,7 @@
 {
- "build": 3,
- "version": "0.1.3",
- "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=3",
- "notas": "Configuración con engranaje.\n\n- Botón de engranaje arriba a la derecha, como en Zumbidos, con un punto cuando hay versión nueva.\n- En Configuración: cambiar distrito, versión y actualizaciones, activar o no el aviso de versiones nuevas, borrar las copias sin conexión y fuentes de los datos.",
- "fecha": "2026-12-14T15:34+00:00"
+ "build": 4,
+ "version": "0.1.4",
+ "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=4",
+ "notas": "Pronóstico más firme.\n\n- Si el servidor no pudo traer los modelos de Open-Meteo, la app los pide directo y suma MET Norway.",
+ "fecha": "2026-12-14T22:10+00:00"
 }
