@@ -75,6 +75,7 @@ def main():
     lista = distritos()
     archivo = {"emitido": emitido.isoformat(timespec="minutes"), "para": manana, "distritos": {}}
     errores = 0
+    inicio = time.time()
 
     def uno(d):
         """Pide las fuentes de un distrito; devuelve (distrito, fechas, fuentes, cantidad de errores)."""
@@ -106,8 +107,8 @@ def main():
             if manana in fechas:
                 k = fechas.index(manana)
                 archivo["distritos"][d["id"]] = {f: v["mm"][k] for f, v in fuentes.items()}
-            if i % 50 == 0:
-                print(f"{i}/{len(lista)}", flush=True)
+            if i % 25 == 0:
+                print(f"{i}/{len(lista)} distritos, {errores} errores, {int(time.time() - inicio)} s", flush=True)
     escribir(os.path.join(ARCHIVO, "pronosticos", f"{emitido.date().isoformat()}.json"), archivo)
     escribir(os.path.join(DATOS, "estado.json"), {
         "ultimo_pronostico": emitido.isoformat(timespec="minutes"),

@@ -18,5 +18,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/distritos.py
+      - run: python -u scripts/distritos.py
       - run: scripts/guardar.sh "Lista de distritos"

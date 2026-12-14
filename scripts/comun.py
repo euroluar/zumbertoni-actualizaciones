@@ -36,7 +36,7 @@ def pedir_json(url, params=None, intentos=3, datos=None):
     for i in range(intentos):
         try:
             req = urllib.request.Request(url, data=datos, headers={"User-Agent": AGENTE, "Accept-Encoding": "identity"})
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=40) as r:
                 return json.loads(r.read().decode("utf-8"))
         except Exception as e:  # red inestable o límite: esperar y reintentar
             ultimo = e

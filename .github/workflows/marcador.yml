@@ -20,5 +20,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/marcador.py
+      - run: python -u scripts/marcador.py
       - run: scripts/guardar.sh "Marcador $(TZ=America/Asuncion date +'%Y-%m-%d')"
