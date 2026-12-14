@@ -74,27 +74,39 @@ def armar(resp, nivel):
     return salida
 
 
-WIKIDATA = """SELECT ?d ?nombre ?depNombre ?coord WHERE {
-  ?clase rdfs:label "district of Paraguay"@en .
-  ?d wdt:P31 ?clase ; wdt:P625 ?coord .
+WIKIDATA = """SELECT ?d ?clase ?claseNombre ?nombre ?depNombre ?coord WHERE {
+  ?dep wdt:P131 wd:Q733 .
+  ?d wdt:P131 ?dep ; wdt:P31 ?clase ; wdt:P625 ?coord .
   FILTER NOT EXISTS { ?d wdt:P576 ?fin }
-  OPTIONAL { ?d wdt:P131 ?dep . ?dep wdt:P31/rdfs:label "department of Paraguay"@en .
-             ?dep rdfs:label ?depNombre . FILTER(LANG(?depNombre) = "es") }
-  ?d rdfs:label ?nombre . FILTER(LANG(?nombre) = "es")
+  OPTIONAL { ?clase rdfs:label ?claseNombre . FILTER(LANG(?claseNombre) = "es") }
+  OPTIONAL { ?d rdfs:label ?nombre . FILTER(LANG(?nombre) = "es") }
+  OPTIONAL { ?dep rdfs:label ?depNombre . FILTER(LANG(?depNombre) = "es") }
 }"""
 
 
 def desde_wikidata():
+    """Distritos = elementos dentro de un departamento de Paraguay (Q733) cuya clase tiene entre 230 y 290 miembros."""
     r = pedir_json("https://query.wikidata.org/sparql", {"query": WIKIDATA, "format": "json"})
-    vistos, salida = set(), []
+    por_clase = {}
     for b in r["results"]["bindings"]:
+        c = b["clase"]["value"]
+        por_clase.setdefault(c, {"nombre": b.get("claseNombre", {}).get("value", c), "filas": []})["filas"].append(b)
+    for c, v in sorted(por_clase.items(), key=lambda x: -len({b["d"]["value"] for b in x[1]["filas"]}))[:6]:
+        print("Clase", v["nombre"], len({b["d"]["value"] for b in v["filas"]}))
+    candidatas = [v for v in por_clase.values() if 230 <= len({b["d"]["value"] for b in v["filas"]}) <= 290]
+    candidatas.sort(key=lambda v: ("distr" not in v["nombre"].lower(), -len(v["filas"])))
+    if not candidatas:
+        return []
+    vistos, salida = set(), []
+    for b in candidatas[0]["filas"]:
         qid = b["d"]["value"].rsplit("/", 1)[-1]
-        if qid in vistos:
+        if qid in vistos or "nombre" not in b:
             continue
         vistos.add(qid)
         lon, lat = b["coord"]["value"].replace("Point(", "").rstrip(")").split()
         dep = b.get("depNombre", {}).get("value", "?")
-        dep = dep.replace("Departamento de ", "").replace("Departamento ", "")
+        for pre in ("Departamento de ", "Departamento del ", "Departamento "):
+            dep = dep.replace(pre, "")
         salida.append({"id": qid, "nombre": b["nombre"]["value"], "departamento": dep,
                        "lat": round(float(lat), 4), "lon": round(float(lon), 4)})
     if not any(d["nombre"] == "Asunción" for d in salida):
