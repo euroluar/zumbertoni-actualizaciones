@@ -74,41 +74,43 @@ def armar(resp, nivel):
     return salida
 
 
-WIKIDATA = """SELECT ?d ?clase ?claseNombre ?nombre ?depNombre ?coord WHERE {
-  ?dep wdt:P131 wd:Q733 .
-  ?d wdt:P131 ?dep ; wdt:P31 ?clase ; wdt:P625 ?coord .
+WIKIDATA = """SELECT ?d ?nombre ?nombreEn ?depNombre ?coord WHERE {
+  ?clase rdfs:label "municipio de Paraguay"@es .
+  ?d wdt:P31 ?clase .
   FILTER NOT EXISTS { ?d wdt:P576 ?fin }
-  OPTIONAL { ?clase rdfs:label ?claseNombre . FILTER(LANG(?claseNombre) = "es") }
+  OPTIONAL { ?d wdt:P625 ?coord }
   OPTIONAL { ?d rdfs:label ?nombre . FILTER(LANG(?nombre) = "es") }
-  OPTIONAL { ?dep rdfs:label ?depNombre . FILTER(LANG(?depNombre) = "es") }
+  OPTIONAL { ?d rdfs:label ?nombreEn . FILTER(LANG(?nombreEn) = "en") }
+  OPTIONAL { ?d wdt:P131 ?dep . ?dep wdt:P131 wd:Q733 . ?dep rdfs:label ?depNombre . FILTER(LANG(?depNombre) = "es") }
 }"""
 
 
 def desde_wikidata():
-    """Distritos = elementos dentro de un departamento de Paraguay (Q733) cuya clase tiene entre 230 y 290 miembros."""
+    """Distritos = instancias de "municipio de Paraguay" en Wikidata."""
     r = pedir_json("https://query.wikidata.org/sparql", {"query": WIKIDATA, "format": "json"})
-    por_clase = {}
+    filas = {}
     for b in r["results"]["bindings"]:
-        c = b["clase"]["value"]
-        por_clase.setdefault(c, {"nombre": b.get("claseNombre", {}).get("value", c), "filas": []})["filas"].append(b)
-    for c, v in sorted(por_clase.items(), key=lambda x: -len({b["d"]["value"] for b in x[1]["filas"]}))[:6]:
-        print("Clase", v["nombre"], len({b["d"]["value"] for b in v["filas"]}))
-    candidatas = [v for v in por_clase.values() if 230 <= len({b["d"]["value"] for b in v["filas"]}) <= 290]
-    candidatas.sort(key=lambda v: ("distr" not in v["nombre"].lower(), -len(v["filas"])))
-    if not candidatas:
-        return []
-    vistos, salida = set(), []
-    for b in candidatas[0]["filas"]:
         qid = b["d"]["value"].rsplit("/", 1)[-1]
-        if qid in vistos or "nombre" not in b:
-            continue
-        vistos.add(qid)
-        lon, lat = b["coord"]["value"].replace("Point(", "").rstrip(")").split()
-        dep = b.get("depNombre", {}).get("value", "?")
-        for pre in ("Departamento de ", "Departamento del ", "Departamento "):
-            dep = dep.replace(pre, "")
-        salida.append({"id": qid, "nombre": b["nombre"]["value"], "departamento": dep,
-                       "lat": round(float(lat), 4), "lon": round(float(lon), 4)})
+        f = filas.setdefault(qid, {"id": qid})
+        f.setdefault("nombre", (b.get("nombre") or b.get("nombreEn") or {}).get("value"))
+        if "coord" in b and "lat" not in f:
+            lon, lat = b["coord"]["value"].replace("Point(", "").rstrip(")").split()
+            f["lat"], f["lon"] = round(float(lat), 4), round(float(lon), 4)
+        if "depNombre" in b and "departamento" not in f:
+            dep = b["depNombre"]["value"]
+            for pre in ("Departamento de ", "Departamento del ", "Departamento "):
+                dep = dep.replace(pre, "")
+            f["departamento"] = dep
+    todas = list(filas.values())
+    faltan = [f for f in todas if not f.get("nombre") or "lat" not in f]
+    print(f"Wikidata: {len(todas)} municipios; sin nombre o sin coordenadas: {len(faltan)}",
+          [f.get("nombre") or f["id"] for f in faltan][:20])
+    print("Sin departamento:", [f.get("nombre") for f in todas if "departamento" not in f][:30])
+    salida = []
+    for f in todas:
+        if f.get("nombre") and "lat" in f:
+            f.setdefault("departamento", "?")
+            salida.append(f)
     if not any(d["nombre"] == "Asunción" for d in salida):
         salida.append({"id": "Q2933", "nombre": "Asunción", "departamento": "Asunción", "lat": -25.2821, "lon": -57.635})
     return salida
@@ -118,9 +120,7 @@ def main():
     mejor = None
     try:
         lista = desde_wikidata()
-        sin_dep = sum(1 for d in lista if d["departamento"] == "?")
-        print(f"Wikidata: {len(lista)} distritos, {sin_dep} sin departamento")
-        if 240 <= len(lista) <= 290:
+        if 220 <= len(lista) <= 290:
             mejor = ("wikidata", lista)
     except Exception as e:
         print("Wikidata falló:", e)
