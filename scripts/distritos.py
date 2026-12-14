@@ -74,9 +74,45 @@ def armar(resp, nivel):
     return salida
 
 
+WIKIDATA = """SELECT ?d ?nombre ?depNombre ?coord WHERE {
+  ?clase rdfs:label "district of Paraguay"@en .
+  ?d wdt:P31 ?clase ; wdt:P625 ?coord .
+  FILTER NOT EXISTS { ?d wdt:P576 ?fin }
+  OPTIONAL { ?d wdt:P131 ?dep . ?dep wdt:P31/rdfs:label "department of Paraguay"@en .
+             ?dep rdfs:label ?depNombre . FILTER(LANG(?depNombre) = "es") }
+  ?d rdfs:label ?nombre . FILTER(LANG(?nombre) = "es")
+}"""
+
+
+def desde_wikidata():
+    r = pedir_json("https://query.wikidata.org/sparql", {"query": WIKIDATA, "format": "json"})
+    vistos, salida = set(), []
+    for b in r["results"]["bindings"]:
+        qid = b["d"]["value"].rsplit("/", 1)[-1]
+        if qid in vistos:
+            continue
+        vistos.add(qid)
+        lon, lat = b["coord"]["value"].replace("Point(", "").rstrip(")").split()
+        dep = b.get("depNombre", {}).get("value", "?")
+        dep = dep.replace("Departamento de ", "").replace("Departamento ", "")
+        salida.append({"id": qid, "nombre": b["nombre"]["value"], "departamento": dep,
+                       "lat": round(float(lat), 4), "lon": round(float(lon), 4)})
+    if not any(d["nombre"] == "Asunción" for d in salida):
+        salida.append({"id": "Q2933", "nombre": "Asunción", "departamento": "Asunción", "lat": -25.2821, "lon": -57.635})
+    return salida
+
+
 def main():
     mejor = None
-    for nivel in (8, 6, 7):
+    try:
+        lista = desde_wikidata()
+        sin_dep = sum(1 for d in lista if d["departamento"] == "?")
+        print(f"Wikidata: {len(lista)} distritos, {sin_dep} sin departamento")
+        if 240 <= len(lista) <= 290:
+            mejor = ("wikidata", lista)
+    except Exception as e:
+        print("Wikidata falló:", e)
+    for nivel in (() if mejor else (8, 6, 7)):
         resp = consulta(nivel)
         lista = armar(resp, nivel)
         print(f"Nivel {nivel}: {len(lista)} distritos")
@@ -89,7 +125,7 @@ def main():
     lista.sort(key=lambda d: (d["departamento"], d["nombre"]))
     escribir(os.path.join(DATOS, "distritos.json"), {
         "generado": ahora_local().isoformat(timespec="minutes"),
-        "fuente": "© colaboradores de OpenStreetMap (ODbL)",
+        "fuente": "Wikidata (CC0)" if nivel == "wikidata" else "© colaboradores de OpenStreetMap (ODbL)",
         "nivel_osm": nivel,
         "total": len(lista),
         "distritos": lista,
