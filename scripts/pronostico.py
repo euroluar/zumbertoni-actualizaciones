@@ -7,6 +7,7 @@ cada fuente anuncia para el día siguiente: la última corrida del día es la "v
 import os
 import random
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 
 from comun import (ARCHIVO, DATOS, MODELOS, ZONA, ahora_local, distritos, escribir, leer, pedir_json)
@@ -74,31 +75,39 @@ def main():
     lista = distritos()
     archivo = {"emitido": emitido.isoformat(timespec="minutes"), "para": manana, "distritos": {}}
     errores = 0
-    for i, d in enumerate(lista):
-        fuentes, fechas = {}, None
+
+    def uno(d):
+        """Pide las fuentes de un distrito; devuelve (distrito, fechas, fuentes, cantidad de errores)."""
+        fuentes, fechas, err = {}, None, 0
         try:
             fechas, fuentes = open_meteo(d)
         except Exception as e:
-            errores += 1
+            err += 1
             print("Open-Meteo", d["nombre"], e)
         if fechas is None:
             fechas = [(emitido + timedelta(days=k)).date().isoformat() for k in range(DIAS)]
+        time.sleep(0.1 + random.random() * 0.3)  # tráfico repartido, como pide MET Norway
         try:
             fuentes["metno"] = met_norway(d, fechas)
         except Exception as e:
-            errores += 1
+            err += 1
             print("MET Norway", d["nombre"], e)
-        anterior = leer(os.path.join(DATOS, "pronostico", f"{d['id']}.json"), {})
-        escribir(os.path.join(DATOS, "pronostico", f"{d['id']}.json"), {
-            "id": d["id"], "emitido": emitido.isoformat(timespec="minutes"),
-            "fechas": fechas, "fuentes": fuentes or anterior.get("fuentes", {}),
-        })
-        if manana in fechas:
-            k = fechas.index(manana)
-            archivo["distritos"][d["id"]] = {f: v["mm"][k] for f, v in fuentes.items()}
-        time.sleep(0.15 + random.random() * 0.2)  # tráfico repartido, como pide MET Norway
-        if i % 50 == 0:
-            print(f"{i}/{len(lista)}")
+        return d, fechas, fuentes, err
+
+    # Pocos pedidos en paralelo: rápido, pero lejos de los límites (MET Norway: menos de 20 por segundo).
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for i, (d, fechas, fuentes, err) in enumerate(pool.map(uno, lista)):
+            errores += err
+            anterior = leer(os.path.join(DATOS, "pronostico", f"{d['id']}.json"), {})
+            escribir(os.path.join(DATOS, "pronostico", f"{d['id']}.json"), {
+                "id": d["id"], "emitido": emitido.isoformat(timespec="minutes"),
+                "fechas": fechas, "fuentes": fuentes or anterior.get("fuentes", {}),
+            })
+            if manana in fechas:
+                k = fechas.index(manana)
+                archivo["distritos"][d["id"]] = {f: v["mm"][k] for f, v in fuentes.items()}
+            if i % 50 == 0:
+                print(f"{i}/{len(lista)}", flush=True)
     escribir(os.path.join(ARCHIVO, "pronosticos", f"{emitido.date().isoformat()}.json"), archivo)
     escribir(os.path.join(DATOS, "estado.json"), {
         "ultimo_pronostico": emitido.isoformat(timespec="minutes"),
