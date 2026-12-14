@@ -3,7 +3,7 @@
 set -e
 git config user.name "zumBertoni datos"
 git config user.email "datos@users.noreply.github.com"
-git add -A datos archivo
+git add -A datos; [ -d archivo ] && git add -A archivo
 if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
 git commit -q -m "$1"
 for i in 1 2 3 4 5; do

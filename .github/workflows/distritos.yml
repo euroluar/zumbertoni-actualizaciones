@@ -1,4 +1,4 @@
-name: Distritos (OpenStreetMap)
+name: Distritos
 on:
   workflow_dispatch:
   push:
@@ -19,4 +19,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/distritos.py
-      - run: scripts/guardar.sh "Distritos desde OpenStreetMap"
+      - run: scripts/guardar.sh "Lista de distritos"

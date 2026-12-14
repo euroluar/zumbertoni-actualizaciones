@@ -5,6 +5,7 @@ y un punto central. Datos © colaboradores de OpenStreetMap, licencia ODbL.
 """
 import os
 import sys
+import time
 import urllib.parse
 
 from comun import DATOS, ahora_local, escribir, pedir_json
@@ -106,9 +107,34 @@ def desde_wikidata():
     print(f"Wikidata: {len(todas)} municipios; sin nombre o sin coordenadas: {len(faltan)}",
           [f.get("nombre") or f["id"] for f in faltan][:20])
     print("Sin departamento:", [f.get("nombre") for f in todas if "departamento" not in f][:30])
+    # Duplicados tipo "Caapucú District" junto a "Caapucú": se quedan los de nombre limpio.
+    nombres = {f.get("nombre") for f in todas}
+    todas = [f for f in todas if f.get("nombre") and not (f["nombre"].endswith(" District") and f["nombre"][:-9] in nombres)]
+    # Completar coordenadas y departamento que falten con Nominatim (OpenStreetMap), 1 pedido por segundo.
+    for f in todas:
+        try:
+            if "lat" not in f:
+                r = pedir_json("https://nominatim.openstreetmap.org/search",
+                               {"q": f"{f['nombre']}, Paraguay", "format": "jsonv2", "limit": 1, "countrycodes": "py"})
+                time.sleep(1.1)
+                if r:
+                    f["lat"], f["lon"] = round(float(r[0]["lat"]), 4), round(float(r[0]["lon"]), 4)
+                    f["coord_fuente"] = "nominatim"
+            if "lat" in f and "departamento" not in f:
+                r = pedir_json("https://nominatim.openstreetmap.org/reverse",
+                               {"lat": f["lat"], "lon": f["lon"], "format": "jsonv2", "zoom": 5, "accept-language": "es"})
+                time.sleep(1.1)
+                dep = (r.get("address") or {}).get("state")
+                if dep:
+                    for pre in ("Departamento de ", "Departamento del ", "Departamento "):
+                        dep = dep.replace(pre, "")
+                    f["departamento"] = dep
+        except Exception as e:
+            print("Nominatim", f.get("nombre"), e)
+    print("Siguen sin coordenadas:", [f["nombre"] for f in todas if "lat" not in f])
     salida = []
     for f in todas:
-        if f.get("nombre") and "lat" in f:
+        if "lat" in f:
             f.setdefault("departamento", "?")
             salida.append(f)
     if not any(d["nombre"] == "Asunción" for d in salida):
