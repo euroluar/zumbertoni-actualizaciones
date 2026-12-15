@@ -1,7 +1,7 @@
 {
- "build": 6,
- "version": "0.1.6",
- "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=6",
- "notas": "Botón para actualizar los datos.\n\n- Nuevo ícono de flechas arriba a la derecha, junto al engranaje: vuelve a descargar el pronóstico y el marcador. Gira mientras carga.",
- "fecha": "2026-12-15T11:45+00:00"
+ "build": 7,
+ "version": "0.1.7",
+ "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=7",
+ "notas": "Hora de actualización a la vista.\n\n- Debajo de la fecha, en Hoy y en 7 días, se ve la hora de la última actualización (\"actualizado 09:19\"), o \"actualizando…\" mientras carga.\n- Al pie de Hoy, la hora en que se emitió el pronóstico.",
+ "fecha": "2026-12-15T12:23+00:00"
 }
