@@ -1,7 +1,7 @@
 {
- "build": 5,
- "version": "0.1.5",
- "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=5",
- "notas": "Registro de eventos.\n\n- En Configuración → Registro de eventos se ve lo que hizo la app: descargas, fuentes que faltaron, errores de conexión, ubicación y actualizaciones.\n- \"Copiar todo\" lo copia con la versión, el distrito y el equipo, para mandarlo por WhatsApp si algo anda mal.",
- "fecha": "2026-12-15T00:10+00:00"
+ "build": 6,
+ "version": "0.1.6",
+ "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=6",
+ "notas": "Botón para actualizar los datos.\n\n- Nuevo ícono de flechas arriba a la derecha, junto al engranaje: vuelve a descargar el pronóstico y el marcador. Gira mientras carga.",
+ "fecha": "2026-12-15T11:45+00:00"
 }
