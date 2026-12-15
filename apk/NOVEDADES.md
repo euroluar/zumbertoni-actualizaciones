@@ -1,4 +1,5 @@
-Hora de actualización a la vista.
+Bertoni frente a la historia, marcador desde 2024 y aviso diario.
 
-- Debajo de la fecha, en Hoy y en 7 días, se ve la hora de la última actualización ("actualizado 09:19"), o "actualizando…" mientras carga.
-- Al pie de Hoy, la hora en que se emitió el pronóstico.
+- Calendario: "Bertoni frente a la historia" compara los días marcados con 30 años de lluvia en tu distrito.
+- Marcador: nueva vista "Desde 2024" con los pronósticos archivados y la climatología como referencia.
+- Configuración: "Mis distritos" (hasta 6) y "Aviso en el celular", una notificación diaria a la hora que elijas.
