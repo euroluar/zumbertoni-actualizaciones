@@ -1,5 +1,5 @@
-Bertoni frente a la historia, marcador desde 2024 y aviso diario.
+Presión y barómetro.
 
-- Calendario: "Bertoni frente a la historia" compara los días marcados con 30 años de lluvia en tu distrito.
-- Marcador: nueva vista "Desde 2024" con los pronósticos archivados y la climatología como referencia.
-- Configuración: "Mis distritos" (hasta 6) y "Aviso en el celular", una notificación diaria a la hora que elijas.
+- Hoy: nueva tarjeta "Presión" con gráfico de 3 días y el próximo día. Si el teléfono tiene barómetro, la mide en el lugar y la calibra sola; si no, muestra la que prevé el modelo.
+- Las tendencias descuentan la subida y bajada normal de cada día.
+- Configuración → Este teléfono: dice si tiene barómetro y en qué distrito está.
