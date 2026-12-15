@@ -1,3 +1,4 @@
-Pronóstico más firme.
+Registro de eventos.
 
-- Si el servidor no pudo traer los modelos de Open-Meteo, la app los pide directo y suma MET Norway.
+- En Configuración → Registro de eventos se ve lo que hizo la app: descargas, fuentes que faltaron, errores de conexión, ubicación y actualizaciones.
+- "Copiar todo" lo copia con la versión, el distrito y el equipo, para mandarlo por WhatsApp si algo anda mal.

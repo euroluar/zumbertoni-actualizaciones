@@ -1,7 +1,7 @@
 {
- "build": 4,
- "version": "0.1.4",
- "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=4",
- "notas": "Pronóstico más firme.\n\n- Si el servidor no pudo traer los modelos de Open-Meteo, la app los pide directo y suma MET Norway.",
- "fecha": "2026-12-14T22:10+00:00"
+ "build": 5,
+ "version": "0.1.5",
+ "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=5",
+ "notas": "Registro de eventos.\n\n- En Configuración → Registro de eventos se ve lo que hizo la app: descargas, fuentes que faltaron, errores de conexión, ubicación y actualizaciones.\n- \"Copiar todo\" lo copia con la versión, el distrito y el equipo, para mandarlo por WhatsApp si algo anda mal.",
+ "fecha": "2026-12-15T00:10+00:00"
 }
