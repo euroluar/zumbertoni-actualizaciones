@@ -1,0 +1,25 @@
+name: Nivel de los ríos
+on:
+  schedule:
+    - cron: "23 13 * * *"   # 10:23 en Asunción (la DMH publica a la mañana)
+    - cron: "53 20 * * *"   # 17:53, por si se atrasó
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["disparar/rios"]
+permissions:
+  contents: write
+concurrency:
+  group: datos
+  cancel-in-progress: false
+jobs:
+  rios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -u scripts/rios.py
+      - run: scripts/guardar.sh "Ríos $(TZ=America/Asuncion date +'%Y-%m-%d')"
