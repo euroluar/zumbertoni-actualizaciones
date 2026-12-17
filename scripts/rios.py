@@ -16,6 +16,8 @@ from comun import ahora_local, escribir, leer
 BASE = "https://www.meteorologia.gov.py/nivel-rio/"
 UA = {"User-Agent": "zumBertoni/0.1 (+https://github.com/euroluar/zumbertoni-actualizaciones)"}
 DIAS_HISTORIAL = 400
+PRESUPUESTO_S = 25 * 60  # tiempo máximo por corrida para completar historial
+PRIORIDAD = ["Asunción", "Villeta", "Ita Enramada", "Concepción", "Pilar", "Alberdi", "Encarnación", "Ayolas", "Ciudad del Este", "Salto del Guairá", "Humaitá", "Vallemi", "Rosario", "Bahía Negra", "Fuerte Olimpo"]
 
 # Ubicación aproximada de cada hidrómetro (para elegir el más cercano a un distrito).
 UBICACION = {
@@ -119,20 +121,9 @@ def leer_pagina(h):
     return dias
 
 
-def historial(codigo, paginas):
-    """La página sin rango trae los últimos 15 días; con page=N va hacia atrás (la búsqueda por fechas viene vacía)."""
-    dias = {}
-    for n in range(1, paginas + 1):
-        h = bajar(f"{BASE}vermas_convencional.php?code={codigo}" + (f"&page={n}" if n > 1 else ""))
-        if not h:
-            break
-        nuevos = leer_pagina(h)
-        if not nuevos or all(f in dias for f, _ in nuevos):
-            break
-        dias.update(nuevos)
-        if n > 1:
-            time.sleep(0.7)
-    return sorted(dias.items())
+def pagina(codigo, n):
+    h = bajar(f"{BASE}vermas_convencional.php?code={codigo}" + (f"&page={n}" if n > 1 else ""))
+    return leer_pagina(h) if h else None
 
 
 def main():
@@ -148,22 +139,33 @@ def main():
         "fuente": "Dirección de Meteorología e Hidrología (DMH-DINAC)",
         "estaciones": lista,
     })
-    for e in lista:
+    # Primero el día de hoy en todas; después se completa el último año por tandas (cada página son 15 días
+    # y la DMH tarda unos segundos en responder), empezando por las estaciones más consultadas.
+    inicio = time.time()
+    corte = (date.today() - timedelta(days=DIAS_HISTORIAL)).isoformat()
+    orden = sorted(lista, key=lambda e: (e["nombre"] not in PRIORIDAD, PRIORIDAD.index(e["nombre"]) if e["nombre"] in PRIORIDAD else 0))
+    for e in orden:
         ruta = f"datos/rios/{e['codigo']}.json"
         previo = leer(ruta, {}) or {}
         dias = dict(previo.get("dias", []))
-        # La primera vez se completa el último año (unas 27 páginas); después basta la página de hoy.
-        paginas = 1 if len(dias) >= 300 else DIAS_HISTORIAL // 15 + 1
-        nuevos = historial(e["codigo"], paginas)
-        if nuevos:
-            dias.update(dict(nuevos))
+        nuevos = pagina(e["codigo"], 1) or []
+        dias.update(nuevos)
         if e.get("fecha") and e.get("nivel") is not None:
             dias[e["fecha"]] = e["nivel"]
-        corte = (date.today() - timedelta(days=DIAS_HISTORIAL)).isoformat()
+        paginas = 1
+        n = max(2, len(dias) // 15)
+        while min(dias, default="9999") > corte and not previo.get("completo") and time.time() - inicio < PRESUPUESTO_S:
+            mas = pagina(e["codigo"], n)
+            paginas += 1
+            if not mas:
+                previo["completo"] = True  # no hay más registros
+                break
+            dias.update(mas)
+            n += 1
         dias = sorted((f, v) for f, v in dias.items() if f >= corte)
-        print(f"  historial {e['nombre']}: {len(dias)} días{'' if nuevos else ' (sin datos nuevos de la página)'}")
-        escribir(ruta, {"codigo": e["codigo"], "nombre": e["nombre"], "rio": e["rio"], "dias": [list(x) for x in dias]})
-        time.sleep(1)
+        completo = bool(previo.get("completo")) or (dias and dias[0][0] <= (date.today() - timedelta(days=DIAS_HISTORIAL - 20)).isoformat())
+        print(f"  historial {e['nombre']}: {len(dias)} días desde {dias[0][0] if dias else '-'} ({paginas} páginas){' completo' if completo else ''}")
+        escribir(ruta, {"codigo": e["codigo"], "nombre": e["nombre"], "rio": e["rio"], "completo": completo, "dias": [list(x) for x in dias]})
 
 
 if __name__ == "__main__":
