@@ -94,36 +94,45 @@ def estaciones():
     return salida
 
 
-def historial(codigo):
-    hasta = date.today()
-    desde = hasta - timedelta(days=DIAS_HISTORIAL)
-    h = bajar(f"{BASE}vermas_convencional.php?code={codigo}&desde={desde:%d-%m-%Y}&hasta={hasta:%d-%m-%Y}")
-    if not h:
-        return None
+def leer_pagina(h):
+    """Días (fecha, nivel) de una página de historial: del gráfico o, si no, de la tabla."""
+    dias = []
     m = re.search(r"var\s+php_vars\s*=\s*(\{.*?\});", h, re.S)
     if m:
         try:
             v = json.loads(m.group(1))
-            cats, vals = v.get("categories") or [], v.get("data") or []
-            dias = []
-            for c, x in zip(cats, vals):
+            for c, x in zip(v.get("categories") or [], v.get("data") or []):
                 f = fecha_iso(str(c))
                 if f and x is not None:
                     try:
-                        dias.append([f, round(float(x), 2)])
+                        dias.append((f, round(float(x), 2)))
                     except (TypeError, ValueError):
                         pass
-            if dias:
-                return sorted(dias)
         except json.JSONDecodeError:
             pass
-    # Respaldo: la tabla de la página.
-    dias = []
-    for fila in re.findall(r"<tr>(.*?)</tr>", h, re.S):
-        celdas = [limpiar(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", fila, re.S)]
-        if len(celdas) >= 2 and fecha_iso(celdas[0]) and numero(celdas[1]) is not None:
-            dias.append([fecha_iso(celdas[0]), numero(celdas[1])])
-    return sorted(dias) or None
+    if not dias:
+        cuerpo = re.search(r"<tbody>(.*?)</tbody>", h, re.S)
+        for fila in re.findall(r"<tr>(.*?)</tr>", cuerpo.group(1) if cuerpo else "", re.S):
+            celdas = [limpiar(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", fila, re.S)]
+            if len(celdas) >= 2 and fecha_iso(celdas[0]) and numero(celdas[1]) is not None:
+                dias.append((fecha_iso(celdas[0]), numero(celdas[1])))
+    return dias
+
+
+def historial(codigo, paginas):
+    """La página sin rango trae los últimos 15 días; con page=N va hacia atrás (la búsqueda por fechas viene vacía)."""
+    dias = {}
+    for n in range(1, paginas + 1):
+        h = bajar(f"{BASE}vermas_convencional.php?code={codigo}" + (f"&page={n}" if n > 1 else ""))
+        if not h:
+            break
+        nuevos = leer_pagina(h)
+        if not nuevos or all(f in dias for f, _ in nuevos):
+            break
+        dias.update(nuevos)
+        if n > 1:
+            time.sleep(0.7)
+    return sorted(dias.items())
 
 
 def main():
@@ -143,7 +152,9 @@ def main():
         ruta = f"datos/rios/{e['codigo']}.json"
         previo = leer(ruta, {}) or {}
         dias = dict(previo.get("dias", []))
-        nuevos = historial(e["codigo"])
+        # La primera vez se completa el último año (unas 27 páginas); después basta la página de hoy.
+        paginas = 1 if len(dias) >= 300 else DIAS_HISTORIAL // 15 + 1
+        nuevos = historial(e["codigo"], paginas)
         if nuevos:
             dias.update(dict(nuevos))
         if e.get("fecha") and e.get("nivel") is not None:
