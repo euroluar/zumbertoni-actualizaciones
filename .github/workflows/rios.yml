@@ -15,11 +15,13 @@ concurrency:
 jobs:
   rios:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -u scripts/rios.py
-      - run: scripts/guardar.sh "Ríos $(TZ=America/Asuncion date +'%Y-%m-%d')"
+      # Con tope propio: si la DMH anda lenta, igual se guarda lo que se alcanzó a leer.
+      - run: timeout 30m python -u scripts/rios.py || echo "Corte por tiempo; se guarda lo leído"
+      - if: always()
+        run: scripts/guardar.sh "Ríos $(TZ=America/Asuncion date +'%Y-%m-%d')"

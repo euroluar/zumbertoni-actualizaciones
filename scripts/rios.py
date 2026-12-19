@@ -16,7 +16,7 @@ from comun import ahora_local, escribir, leer
 BASE = "https://www.meteorologia.gov.py/nivel-rio/"
 UA = {"User-Agent": "zumBertoni/0.1 (+https://github.com/euroluar/zumbertoni-actualizaciones)"}
 DIAS_HISTORIAL = 400
-PRESUPUESTO_S = 25 * 60  # tiempo máximo por corrida para completar historial
+PRESUPUESTO_S = 12 * 60  # tiempo máximo por corrida para completar historial (lo de hoy se guarda siempre)
 PRIORIDAD = ["Asunción", "Villeta", "Ita Enramada", "Concepción", "Pilar", "Alberdi", "Encarnación", "Ayolas", "Ciudad del Este", "Salto del Guairá", "Humaitá", "Vallemi", "Rosario", "Bahía Negra", "Fuerte Olimpo"]
 
 # Ubicación aproximada de cada hidrómetro (para elegir el más cercano a un distrito).
