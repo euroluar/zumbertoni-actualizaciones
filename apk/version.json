@@ -1,7 +1,7 @@
 {
- "build": 15,
- "version": "0.1.15",
- "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=15",
- "notas": "Calendario: el día de hoy con un anillo amarillo (modo oscuro) u oscuro (modo claro), también en \"El año completo\".",
- "fecha": "2026-12-20T02:39+00:00"
+ "build": 16,
+ "version": "0.1.16",
+ "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=16",
+ "notas": "Nivel de los ríos al día.\n\n- El botón ↻ y \"Actualizar\" en Todos los ríos leen la altura de hoy directo de la DMH, sin esperar la actualización automática.\n- Si el dato guardado no es de hoy, la app lo busca sola (como máximo una vez por hora).",
+ "fecha": "2026-12-20T16:15+00:00"
 }

@@ -1,1 +1,4 @@
-Calendario: el día de hoy con un anillo amarillo (modo oscuro) u oscuro (modo claro), también en "El año completo".
+Nivel de los ríos al día.
+
+- El botón ↻ y "Actualizar" en Todos los ríos leen la altura de hoy directo de la DMH, sin esperar la actualización automática.
+- Si el dato guardado no es de hoy, la app lo busca sola (como máximo una vez por hora).
