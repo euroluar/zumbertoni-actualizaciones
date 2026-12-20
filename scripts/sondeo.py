@@ -1,5 +1,5 @@
-import urllib.request
+import urllib.request, re
 h=urllib.request.urlopen(urllib.request.Request("https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",headers={"User-Agent":"zumBertoni/0.1"}),timeout=60).read().decode("utf-8","replace")
-i=h.lower().find("r\u00edo paraguay"); j=h.find("</table>", h.lower().find("pilcomayo"))
-print("INICIO", i, j, len(h))
-print("<<<" + h[max(0,i-300):h.find("</table>", h.find("</table>", i)+10)+8] .replace("\n"," ") + ">>>")
+i=h.find("code="); 
+for m in re.finditer(r"(?i)r(?:[ií]|&iacute;)o\s+\w+", h): print("TIT", m.start(), repr(h[m.start()-80:m.end()+20]))
+print("<<<" + h[i-2500:i+2500].replace("\n"," ") + ">>>")
