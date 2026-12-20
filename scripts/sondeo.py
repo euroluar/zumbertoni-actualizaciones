@@ -1,5 +1,10 @@
 import urllib.request, re
-h=urllib.request.urlopen(urllib.request.Request("https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",headers={"User-Agent":"zumBertoni/0.1"}),timeout=60).read().decode("utf-8","replace")
-i=h.find("code="); 
-for m in re.finditer(r"(?i)r(?:[ií]|&iacute;)o\s+\w+", h): print("TIT", m.start(), repr(h[m.start()-80:m.end()+20]))
-print("<<<" + h[i-2500:i+2500].replace("\n"," ") + ">>>")
+def b(u):
+    try: return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"zumBertoni/0.1"}),timeout=60).read().decode("utf-8","replace")
+    except Exception as e: return f"ERR {e}"
+h=b("https://www.meteorologia.gov.py/")
+print("LINKS", sorted(set(re.findall(r'href="([^"]*(?:alert|aviso|advert)[^"]*)"', h, re.I)))[:30])
+for u in ["https://www.meteorologia.gov.py/alertas/","https://www.meteorologia.gov.py/alerta/","https://www.meteorologia.gov.py/avisos/"]:
+    t=b(u); print("=====",u,len(t)); 
+    k=t.lower().find("alerta"); print(re.sub(r"\s+"," ",re.sub(r"<script.*?</script>|<style.*?</style>","",t[k:k+6000],flags=re.S))[:2500])
+    print("API", sorted(set(re.findall(r'["\']([^"\']*(?:\.json|api[^"\']*|\.php\?[^"\']*|\.xml|cap)[^"\']*)["\']', t)))[:30])
