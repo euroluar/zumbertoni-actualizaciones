@@ -1,4 +1,5 @@
-Nivel de los ríos al día.
+Avisos de la DMH, temperatura, tormenta y viento.
 
-- El botón ↻ y "Actualizar" en Todos los ríos leen la altura de hoy directo de la DMH, sin esperar la actualización automática.
-- Si el dato guardado no es de hoy, la app lo busca sola (como máximo una vez por hora).
+- Aviso meteorológico vigente de la DMH arriba en Hoy: destacado si incluye tu departamento; si es en otra zona, una línea que se abre.
+- Tarjeta nueva: máxima y mínima, sensación térmica, tormenta y ráfagas para hoy, mañana y pasado.
+- Registro de eventos más limpio: lo que se repite se anota solo cuando cambia.

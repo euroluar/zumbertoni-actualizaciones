@@ -1,7 +1,7 @@
 {
- "build": 16,
- "version": "0.1.16",
- "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=16",
- "notas": "Nivel de los ríos al día.\n\n- El botón ↻ y \"Actualizar\" en Todos los ríos leen la altura de hoy directo de la DMH, sin esperar la actualización automática.\n- Si el dato guardado no es de hoy, la app lo busca sola (como máximo una vez por hora).",
- "fecha": "2026-12-20T16:15+00:00"
+ "build": 17,
+ "version": "0.1.17",
+ "url": "https://raw.githubusercontent.com/euroluar/zumbertoni-actualizaciones/main/apk/zumbertoni.apk?b=17",
+ "notas": "Avisos de la DMH, temperatura, tormenta y viento.\n\n- Aviso meteorológico vigente de la DMH arriba en Hoy: destacado si incluye tu departamento; si es en otra zona, una línea que se abre.\n- Tarjeta nueva: máxima y mínima, sensación térmica, tormenta y ráfagas para hoy, mañana y pasado.\n- Registro de eventos más limpio: lo que se repite se anota solo cuando cambia.",
+ "fecha": "2026-12-20T22:49+00:00"
 }
