@@ -1,0 +1,1 @@
+{"fuentes":{"gfs":{"tp":85,"tn":23,"fp":151,"fn":0},"ecmwf":{"tp":85,"tn":32,"fp":142,"fn":0},"icon":{"tp":85,"tn":23,"fp":151,"fn":0},"gem":{"tp":84,"tn":59,"fp":115,"fn":1},"metno":{"tp":84,"tn":42,"fp":132,"fn":1},"bertoni":{"tp":0,"tn":174,"fp":0,"fn":85},"consenso":{"tp":85,"tn":33,"fp":141,"fn":0}},"dias":259,"hasta":"2026-12-15"}
