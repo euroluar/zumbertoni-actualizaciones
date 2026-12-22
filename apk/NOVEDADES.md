@@ -1,5 +1,5 @@
-Avisos de la DMH, temperatura, tormenta y viento.
+Ríos: récords históricos.
 
-- Aviso meteorológico vigente de la DMH arriba en Hoy: destacado si incluye tu departamento; si es en otra zona, una línea que se abre.
-- Tarjeta nueva: máxima y mínima, sensación térmica, tormenta y ráfagas para hoy, mañana y pasado.
-- Registro de eventos más limpio: lo que se repite se anota solo cuando cambia.
+- En rojo, con texto, la estación que supera su máximo histórico.
+- En ámbar, la que está a 50 cm o menos del récord.
+- En Todos los ríos, un punto de color junto a esas estaciones.
